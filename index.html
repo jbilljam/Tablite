@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tablight</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Cpath d='M18 18h28v7H36v25h-8V25H18z' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="left" aria-label="Song search">
+        <div class="top">
+          <div>
+            <p class="eyebrow">Tablight</p>
+            <h1>Find a song. Start playing.</h1>
+          </div>
+          <div class="pill" id="libraryCount">Loading...</div>
+        </div>
+        <label class="search" for="q">
+          <span aria-hidden="true">⌕</span>
+          <input id="q" type="search" placeholder="Search Phish, Grateful Dead, chords, tabs..." autocomplete="off" />
+        </label>
+        <div class="filters" aria-label="Filters">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="chords">Chords</button>
+          <button class="filter" type="button" data-filter="tab">Tabs</button>
+          <button class="filter" type="button" data-filter="jam">Jam bands</button>
+        </div>
+        <div class="heading">
+          <h2 id="heading">Popular right now</h2>
+          <span id="count"></span>
+        </div>
+        <div class="list" id="list" aria-live="polite"><div class="empty">Loading community tabs...</div></div>
+      </section>
+      <section class="right" aria-label="Tab reader">
+        <div class="reader-top">
+          <div class="mark" id="mark">W</div>
+          <div class="meta">
+            <div class="source-row"><p id="sourceName">Featured tab</p><span class="status-badge" id="statusBadge">Preview</span></div>
+            <h2 id="title">Wish You Were Here</h2>
+            <p id="artist">Pink Floyd</p>
+          </div>
+          <div class="source-actions"><button class="source import" id="importButton" type="button">Pull tab</button><a class="source" id="sourceLink" href="#" target="_blank" rel="noreferrer">Top source</a></div>
+        </div>
+        <div class="controls" aria-label="Reader controls">
+          <button class="control" id="scrollToggle" type="button" aria-pressed="false"><span id="scrollIcon">▶</span><span id="scrollLabel">Auto-scroll</span></button>
+          <label class="speed" for="speed"><span>Speed</span><input id="speed" type="range" min="0.4" max="3.4" value="1.1" step="0.1" /></label>
+          <button class="control ghost" id="topButton" type="button">Top</button>
+        </div>
+        <div class="tab-note" id="tabNote"></div>
+        <div class="reader" id="reader" tabindex="0"><pre id="tab"></pre></div>
+      </section>
+    </main>
+    <script src="catalog-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "tablite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A simple community tab browser for Phish and Grateful Dead source links.",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node scripts/sync-catalog.js",
+    "check": "node --check app.js && node --check server.js && node --check scripts/sync-catalog.js && node --check catalog-data.js"
+  }
+}
